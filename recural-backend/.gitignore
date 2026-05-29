@@ -1,0 +1,4 @@
+recural-backend/.env
+recural-data-vault/temporal_vault.db
+__pycache__/
+.DS_Store

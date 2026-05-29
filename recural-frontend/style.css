@@ -1,0 +1,445 @@
+/* style.css - Recural AI Design Tokens */
+:root {
+    --bg-main: #020617;
+    --bg-surface: #0f172a;
+    --bg-element: #1e293b;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --color-indigo: #6366f1;
+    --color-emerald: #10b981;
+    --color-amber: #f59e0b;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ================= 1. SIDEBAR SYSTEM ================= */
+.sidebar {
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    justify-content: space-between;
+}
+
+.brand-zone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.brand-icon {
+    font-size: 24px;
+    color: var(--color-indigo);
+}
+
+.brand-name {
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+.brand-accent {
+    color: var(--color-indigo);
+}
+
+.sidebar-section {
+    margin-top: 25px;
+    flex-grow: 1;
+}
+
+.section-tag {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.nav-item, .history-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    text-align: left;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+    margin-bottom: 4px;
+}
+
+.nav-item:hover, .history-item:hover {
+    background-color: var(--bg-element);
+    color: var(--text-primary);
+}
+
+.nav-item.active, .history-item.active-state {
+    background-color: rgba(99, 102, 241, 0.15);
+    color: var(--color-indigo);
+    font-weight: 600;
+    border-left: 3px solid var(--color-indigo);
+}
+
+.history-item.time-travelactive {
+    border-left: 3px solid var(--color-amber);
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--color-amber);
+}
+
+.system-status {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-emerald);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-emerald);
+}
+
+.status-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-epoch {
+    margin: 2px 0 0 0;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ================= 2. MAIN WORKSPACE ================= */
+.main-workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--bg-main);
+}
+
+.top-navbar {
+    height: 70px;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.node-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+#current-agent-display {
+    margin: 2px 0 0 0;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+/* SWITCH WITH DROPDOWN DESIGN */
+.switch-agent-container {
+    position: relative;
+}
+
+.switch-trigger-btn {
+    background-color: var(--color-indigo);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.switch-trigger-btn:hover {
+    background-color: #4f46e5;
+}
+
+.agent-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    width: 220px;
+    z-index: 999;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.dropdown-item {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-element);
+    color: var(--color-indigo);
+}
+
+.dropdown-item.active {
+    color: var(--text-primary);
+    background-color: rgba(255,255,255,0.03);
+    font-weight: 600;
+}
+
+#workspace-mode {
+    background-color: var(--bg-element);
+    color: var(--color-emerald);
+    border: 1px solid var(--color-emerald);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+}
+
+/* ================= 3. OPERATIONAL CANVAS ================= */
+.workspace-body {
+    flex-grow: 1;
+    padding: 30px;
+    display: flex;
+    height: calc(100vh - 70px);
+}
+
+.chat-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(255,255,255,0.01);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* FORK TIMELINE BUTTON STYLING */
+.fork-btn {
+    background-color: transparent;
+    color: var(--color-amber);
+    border: 1px solid var(--color-amber);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.fork-btn:hover {
+    background-color: var(--color-amber);
+    color: black;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.conversation-log {
+    flex-grow: 1;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.system-bubble {
+    background-color: rgba(99, 102, 241, 0.05);
+    border: 1px dashed rgba(99, 102, 241, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.msg-bubble {
+    max-width: 80%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.user-bubble {
+    background-color: var(--bg-element);
+    color: var(--text-primary);
+    align-self: flex-end;
+    border: 1px solid var(--border-color);
+}
+
+.ai-bubble {
+    background-color: rgba(255,255,255,0.02);
+    color: #e2e8f0;
+    align-self: flex-start;
+    border: 1px solid var(--border-color);
+}
+
+/* INPUT COMPONENT BOARD */
+.input-action-area {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-surface);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+#workspace-input {
+    flex-grow: 1;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    color: white;
+    font-size: 13px;
+    resize: none;
+    outline: none;
+}
+
+#workspace-input:focus {
+    border-color: var(--color-indigo);
+}
+
+.send-btn {
+    background-color: var(--color-indigo);
+    color: white;
+    border: none;
+    height: 45px;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.send-btn:hover {
+    background-color: #4f46e5;
+}
+
+/* Add/Update these specific tokens inside your style.css for elite layout aesthetics */
+.new-chat-btn {
+    width: 100%;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--color-indigo);
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.2s;
+    margin-top: 15px;
+}
+
+.new-chat-btn:hover {
+    background: var(--color-indigo);
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.history-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.history-item {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 13px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+}
+
+.history-item.active-session {
+    background: var(--bg-element);
+    color: var(--color-indigo);
+    font-weight: 600;
+    border-left: 3px solid var(--color-indigo);
+}

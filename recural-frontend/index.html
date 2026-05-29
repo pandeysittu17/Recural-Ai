@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recural AI - Platform Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Urbanist:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand-zone">
+                <i class="fa-solid fa-circle-nodes brand-icon"></i>
+                <span class="brand-name">RECURAL <span class="brand-accent">AI</span></span>
+            </div>
+            
+            <div class="action-zone">
+                <button class="new-chat-btn" id="btn-new-chat">
+                    <i class="fa-solid fa-plus"></i> New Chat
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="section-tag">RECENT CONVERSATIONS</span>
+                <div class="history-list" id="sidebar-sessions-container">
+                    </div>
+            </div>
+
+            <div class="system-status">
+                <div class="status-indicator"></div>
+                <div class="status-details">
+                    <p class="status-title">Evolving Matrix Active</p>
+                    <p class="status-epoch">Platform Hub v2.0</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-workspace">
+            <header class="top-navbar">
+                <div class="agent-display-box">
+                    <span class="node-tag">ACTIVE ENGINE CONTEXT:</span>
+                    <h3 id="current-agent-display">👤 Personal Cognitive Agent</h3>
+                </div>
+
+                <div class="switch-agent-container">
+                    <button class="switch-trigger-btn" id="agent-selector-trigger">
+                        <i class="fa-solid fa-robot"></i> SWITCH WITH <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </button>
+                    <div class="agent-dropdown-menu" id="agent-dropdown">
+                        <div class="dropdown-item active" data-agent="personal"><i class="fa-solid fa-user-tie"></i> Personal Agent</div>
+                        <div class="dropdown-item" data-agent="business"><i class="fa-solid fa-briefcase"></i> Business Agent</div>
+                        <div class="dropdown-item" data-agent="education"><i class="fa-solid fa-graduation-cap"></i> Education Agent</div>
+                        <div class="dropdown-item" data-agent="problem_solving"><i class="fa-solid fa-brain"></i> Problem Solving Agent</div>
+                    </div>
+                </div>
+
+                <div class="mode-container">
+                    <select id="workspace-mode">
+                        <option value="pro">⚡ PRO MODE</option>
+                        <option value="promax">👑 PRO MAX MODE</option>
+                        <option value="advance">🧠 ADVANCE MODE</option>
+                    </select>
+                </div>
+            </header>
+
+            <section class="workspace-body">
+                <div class="chat-panel">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-terminal"></i> Core Communication Grid</span>
+                    </div>
+                    
+                    <div class="conversation-log" id="output-stream-log">
+                        <div class="system-bubble">
+                            <p>🧬 Welcome to <b>Recural AI Platform</b>. Initiate a prompt to launch a dynamic conversation node loop, or select an operational trace session from the left console log.</p>
+                        </div>
+                    </div>
+
+                    <div class="input-action-area">
+                        <textarea id="workspace-input" rows="2" placeholder="Ask anything, train logic, or analyze business funnels here..."></textarea>
+                        <button id="btn-submit-query" class="send-btn"><i class="fa-solid fa-paper-plane"></i> Execute</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
