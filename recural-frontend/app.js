@@ -1,6 +1,9 @@
-// app.js - Recural AI Professional Session Platform Shell (with MD Parser)
+// app.js - Recural AI Connected Production Shell
 document.addEventListener("DOMContentLoaded", () => {
     console.log("🧬 Recural AI Session Shell Initialized.");
+
+    // 🔥 PRODUCTION CONFIGURATION: Points directly to your live Render server
+    const BASE_URL = "https://recura-backend.onrender.com";
 
     const agentSelectorTrigger = document.getElementById("agent-selector-trigger");
     const agentDropdown = document.getElementById("agent-dropdown");
@@ -64,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const loadingId = injectSystemLog("Synchronizing matrix logs with Recural core servers...");
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/api/execute-chat", {
+            const response = await fetch(`${BASE_URL}/api/execute-chat`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -96,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function refreshSidebarSessions() {
         try {
-            const response = await fetch("http://127.0.0.1:8000/api/get-sessions");
+            const response = await fetch(`${BASE_URL}/api/get-sessions`);
             const data = await response.json();
             
             sidebarSessionsContainer.innerHTML = ""; 
@@ -130,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
         injectSystemLog("🧬 Syncing historical log frames from Recural Data Vault...");
 
         try {
-            const response = await fetch(`http://127.0.0.1:8000/api/get-session-messages/${sessionId}`);
+            const response = await fetch(`${BASE_URL}/api/get-session-messages/${sessionId}`);
             const data = await response.json();
             
             outputStreamLog.innerHTML = ""; 
@@ -144,19 +147,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // 🔥 DYNAMIC MARKDOWN PARSER: Converts raw markdown tokens into pure clean HTML elements
     function parseMarkdownToHTML(text) {
         let cleanText = text;
-        
-        // 1. Convert bold markdown (**text**) to HTML Bold tags
         cleanText = cleanText.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-        
-        // 2. Convert standard markdown bullet points (* item) into styled bullet strings
         cleanText = cleanText.replace(/^\*\s(.*)$/gm, "• $1");
-        
-        // 3. Convert standard formatting text lines breaks to clean paragraph breaks
         cleanText = cleanText.replace(/\n/g, "<br>");
-        
         return cleanText;
     }
 
@@ -164,7 +159,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const div = document.createElement("div");
         div.className = `msg-bubble ${className}`;
         
-        // Only run parsing logic if the message comes from the AI model engine
         if (className === "ai-bubble") {
             div.innerHTML = parseMarkdownToHTML(text);
         } else {
