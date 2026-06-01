@@ -1,0 +1,17 @@
+{
+  "name": "recural-frontend",
+  "version": "1.0.0",
+  "description": "Recural AI - Platform Studio Frontend",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"No tests specified\"",
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": ["ai", "chatbot", "recural"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
